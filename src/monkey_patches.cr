@@ -8,6 +8,39 @@ lib LibGdk
   fun gdk_clipboard_set_text(clipboard : Void*, text : LibC::Char*)
 end
 
+module GICrystal
+  class ClosureDataManager
+    # `deregister` is called from GObject destroy notifiers, which can run inside a GC finalizer (e.g. when a
+    # finalized `Adw::TimedAnimation` releases its `Adw::CallbackAnimationTarget`). Boehm GC runs finalizers
+    # inline during allocations, so if the hash below grows while registering a pointer, a finalizer could call
+    # `deregister` in the middle of the resize and corrupt the hash, crashing the application.
+    #
+    # Disabling collection while the hash is mutated prevents finalizers from running at that point.
+    def register(data : Pointer(Void)) : Pointer(Void)
+      return data if data.null?
+
+      GC.disable
+      begin
+        @closure_data[data] = @closure_data.fetch(data, 0) + 1
+      ensure
+        GC.enable
+      end
+      data
+    end
+
+    # Unlike the original implementation, never insert a key here, so this method never allocates and is safe to
+    # run from a finalizer.
+    def deregister(data : Pointer(Void)) : Nil
+      count = @closure_data.fetch(data, 0) - 1
+      if count <= 0
+        @closure_data.delete(data)
+      else
+        @closure_data[data] = count
+      end
+    end
+  end
+end
+
 module GLib
   class Variant
     # GVariant containers (tuples, arrays and dictionaries) aren't supported by the bindings yet.
