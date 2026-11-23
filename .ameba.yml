@@ -1,6 +1,9 @@
 Excluded:
   - build
   - lib
+  - docs
+  - .shards
+  - .flatpak-builder
 
 Documentation/DocumentationAdmonition:
   Enabled: false
