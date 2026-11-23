@@ -33,12 +33,12 @@ class Theme
     from_json(File.read(path))
   end
 
-  {% for color, index in %w(background red green yellow blue purple cyan
+  {% for color, index in %w[background red green yellow blue purple cyan
                            foreground light_background light_red light_green
                            light_yellow light_blue light_purple light_cyan
-                           light_foreground) %}
-    def {{color.id}} : String
-      @palette[{{index}}].to_string
+                           light_foreground] %}
+    def {{ color.id }} : String
+      @palette[{{ index }}].to_string
     end
   {% end %}
 end

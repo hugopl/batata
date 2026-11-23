@@ -32,7 +32,7 @@ module Desktop
 
     def interpolate(other : Rectangle, t : Float64)
       rect = Rectangle.new
-      {% for i in %w(x y width height) %}
+      {% for i in %w[x y width height] %}
         rect.{{ i.id }} = @{{ i.id }} + ((other.{{ i.id }} - @{{ i.id }}) * t).to_i64
       {% end %}
       rect

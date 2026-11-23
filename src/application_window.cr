@@ -102,7 +102,7 @@ class ApplicationWindow < Adw::ApplicationWindow
   end
 
   private def on_focus_changed(_pspec)
-    widget = self.focus_widget
+    widget = focus_widget
     Log.debug { "focused widget: #{widget}" }
     if widget.is_a?(Vte::Terminal)
       @tab_view.current_node_changed(Desktop::Item.cast(widget.parent))

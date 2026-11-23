@@ -16,8 +16,8 @@ describe Desktop::LeafNode do
 
     node.show_item(item2)
 
-    item1.selected?.should eq(false)
-    item2.selected?.should eq(true)
-    item3.selected?.should eq(false)
+    item1.selected?.should be_false
+    item2.selected?.should be_true
+    item3.selected?.should be_false
   end
 end

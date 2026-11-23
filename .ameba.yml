@@ -1,5 +1,6 @@
 Excluded:
   - build
+  - lib
 
 Documentation/DocumentationAdmonition:
   Enabled: false

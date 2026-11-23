@@ -7,7 +7,7 @@ describe Desktop::Widget do
   end
 
   it "can be empty" do
-    Desktop::Widget.new.empty?.should eq(true)
+    Desktop::Widget.new.empty?.should be_true
   end
 
   it "can iterate over widgets" do
@@ -61,7 +61,7 @@ describe Desktop::Widget do
 
   it "can fetch widgets by index (1)" do
     desktop = Desktop::Widget.new
-    desktop[0].should eq(nil)
+    desktop[0].should be_nil
 
     create_n_views(desktop, 4)
     desktop.print_list.should eq("LeafNode1 {Item4,Item3,Item2,Item1,}➜Nil")
@@ -93,24 +93,24 @@ describe Desktop::Widget do
     desktop.print_list.should eq("∅")
 
     create_n_views(desktop, 1)
-    desktop.empty?.should eq(false)
+    desktop.empty?.should be_false
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode1:
-      - =Item1  [0,0 1920x1080]
-    EOS
+      ---
+      Horizontal:
+      - LeafNode1:
+        - =Item1  [0,0 1920x1080]
+      EOS
     desktop.print_list.should eq("LeafNode1 {Item1,}➜Nil")
 
     create_n_views(desktop, 2)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode1:
-      - =Item3  [0,0 1920x1080]
-      - Item2
-      - Item1
-    EOS
+      ---
+      Horizontal:
+      - LeafNode1:
+        - =Item3  [0,0 1920x1080]
+        - Item2
+        - Item1
+      EOS
     desktop.print_list.should eq("LeafNode1 {Item3,Item2,Item1,}➜Nil")
   end
 
@@ -120,22 +120,22 @@ describe Desktop::Widget do
 
     desktop.move(:top)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Vertical:
-    - LeafNode2:
-      - =Item2  [0,0 1920x540]
-    - LeafNode1:
-      - Item1  [0,540 1920x540]
-    EOS
+      ---
+      Vertical:
+      - LeafNode2:
+        - =Item2  [0,0 1920x540]
+      - LeafNode1:
+        - Item1  [0,540 1920x540]
+      EOS
     desktop.print_list.should eq("LeafNode2 {Item2,}➜LeafNode1 {Item1,}➜Nil")
     desktop.move(:bottom)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Vertical:
-    - LeafNode1:
-      - =Item2  [0,0 1920x1080]
-      - Item1
-    EOS
+      ---
+      Vertical:
+      - LeafNode1:
+        - =Item2  [0,0 1920x1080]
+        - Item1
+      EOS
     desktop.print_list.should eq("LeafNode1 {Item2,Item1,}➜Nil")
   end
 
@@ -145,22 +145,22 @@ describe Desktop::Widget do
 
     desktop.move(:bottom)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Vertical:
-    - LeafNode1:
-      - Item1  [0,0 1920x540]
-    - LeafNode2:
-      - =Item2  [0,540 1920x540]
-    EOS
+      ---
+      Vertical:
+      - LeafNode1:
+        - Item1  [0,0 1920x540]
+      - LeafNode2:
+        - =Item2  [0,540 1920x540]
+      EOS
     desktop.print_list.should eq("LeafNode2 {Item2,}➜LeafNode1 {Item1,}➜Nil")
     desktop.move(:top)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Vertical:
-    - LeafNode1:
-      - =Item2  [0,0 1920x1080]
-      - Item1
-    EOS
+      ---
+      Vertical:
+      - LeafNode1:
+        - =Item2  [0,0 1920x1080]
+        - Item1
+      EOS
     desktop.print_list.should eq("LeafNode1 {Item2,Item1,}➜Nil")
   end
 
@@ -170,22 +170,22 @@ describe Desktop::Widget do
 
     desktop.move(:left)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode2:
-      - =Item2  [0,0 960x1080]
-    - LeafNode1:
-      - Item1  [960,0 960x1080]
-    EOS
+      ---
+      Horizontal:
+      - LeafNode2:
+        - =Item2  [0,0 960x1080]
+      - LeafNode1:
+        - Item1  [960,0 960x1080]
+      EOS
     desktop.print_list.should eq("LeafNode2 {Item2,}➜LeafNode1 {Item1,}➜Nil")
     desktop.move(:right)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode1:
-      - =Item2  [0,0 1920x1080]
-      - Item1
-    EOS
+      ---
+      Horizontal:
+      - LeafNode1:
+        - =Item2  [0,0 1920x1080]
+        - Item1
+      EOS
     desktop.print_list.should eq("LeafNode1 {Item2,Item1,}➜Nil")
   end
 
@@ -195,22 +195,22 @@ describe Desktop::Widget do
 
     desktop.move(:right)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode1:
-      - Item1  [0,0 960x1080]
-    - LeafNode2:
-      - =Item2  [960,0 960x1080]
-    EOS
+      ---
+      Horizontal:
+      - LeafNode1:
+        - Item1  [0,0 960x1080]
+      - LeafNode2:
+        - =Item2  [960,0 960x1080]
+      EOS
     desktop.print_list.should eq("LeafNode2 {Item2,}➜LeafNode1 {Item1,}➜Nil")
     desktop.move(:left)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode1:
-      - =Item2  [0,0 1920x1080]
-      - Item1
-    EOS
+      ---
+      Horizontal:
+      - LeafNode1:
+        - =Item2  [0,0 1920x1080]
+        - Item1
+      EOS
     desktop.print_list.should eq("LeafNode1 {Item2,Item1,}➜Nil")
   end
 
@@ -223,18 +223,18 @@ describe Desktop::Widget do
     desktop.focus(:right)
     desktop.move(:bottom)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode3:
-      - Item3  [0,0 640x1080]
-    - Vertical:
-      - LeafNode1:
-        - Item1  [640,0 640x540]
-      - LeafNode4:
-        - =Item2  [640,540 640x540]
-    - LeafNode2:
-      - Item4  [1280,0 640x1080]
-    EOS
+      ---
+      Horizontal:
+      - LeafNode3:
+        - Item3  [0,0 640x1080]
+      - Vertical:
+        - LeafNode1:
+          - Item1  [640,0 640x540]
+        - LeafNode4:
+          - =Item2  [640,540 640x540]
+      - LeafNode2:
+        - Item4  [1280,0 640x1080]
+      EOS
   end
 
   it "can split in 3 columns, then spit midle column in 2 rows (II)" do
@@ -246,18 +246,18 @@ describe Desktop::Widget do
     desktop.focus(:right)
     desktop.move(:top)
     desktop.to_yaml.strip.should eq(<<-EOS)
-    ---
-    Horizontal:
-    - LeafNode3:
-      - Item3  [0,0 640x1080]
-    - Vertical:
-      - LeafNode4:
-        - =Item2  [640,0 640x540]
-      - LeafNode1:
-        - Item1  [640,540 640x540]
-    - LeafNode2:
-      - Item4  [1280,0 640x1080]
-    EOS
+      ---
+      Horizontal:
+      - LeafNode3:
+        - Item3  [0,0 640x1080]
+      - Vertical:
+        - LeafNode4:
+          - =Item2  [640,0 640x540]
+        - LeafNode1:
+          - Item1  [640,540 640x540]
+      - LeafNode2:
+        - Item4  [1280,0 640x1080]
+      EOS
     desktop.print_list.should eq("LeafNode4 {Item2,}➜LeafNode1 {Item1,}➜LeafNode3 {Item3,}➜LeafNode2 {Item4,}➜Nil")
   end
 
@@ -271,13 +271,13 @@ describe Desktop::Widget do
     [Desktop::Direction::Top, Desktop::Direction::Right, Desktop::Direction::Left].each do |dir|
       desktop.move(dir)
       desktop.to_yaml.strip.should eq(<<-EOS)
-      ---
-      Vertical:
-      - LeafNode2:
-        - =Item2  [0,0 1920x540]
-      - LeafNode1:
-        - Item1  [0,540 1920x540]
-      EOS
+        ---
+        Vertical:
+        - LeafNode2:
+          - =Item2  [0,0 1920x540]
+        - LeafNode1:
+          - Item1  [0,540 1920x540]
+        EOS
       desktop.print_list.should eq("LeafNode2 {Item2,}➜LeafNode1 {Item1,}➜Nil")
     end
   end
@@ -331,8 +331,8 @@ describe Desktop::Widget do
       desktop.add_item(item1)
       desktop.add_item(item2)
       desktop.remove_widget
-      item1.has_css_class("selected").should eq(true)
-      item2.has_css_class("selected").should eq(false)
+      item1.has_css_class("selected").should be_true
+      item2.has_css_class("selected").should be_false
     end
 
     it "can remove the last widget" do
@@ -342,8 +342,8 @@ describe Desktop::Widget do
       last_item_removed = false
       desktop.last_item_removed_signal.connect { last_item_removed = true }
       desktop.remove_widget
-      last_item_removed.should eq(true)
-      desktop.empty?.should eq(true)
+      last_item_removed.should be_true
+      desktop.empty?.should be_true
       desktop.print_list.should eq("∅")
     end
 
@@ -377,9 +377,9 @@ describe Desktop::Widget do
       # State: LeafNode2{item3(top), item2} — both visible, both selected (via update_item_properties)
       desktop.focus(:left)
       # LeafNode1 is now focused; LeafNode2 must lose *all* selected decorations
-      item1.has_css_class("selected").should eq(true)
-      item2.has_css_class("selected").should eq(false)
-      item3.has_css_class("selected").should eq(false)
+      item1.has_css_class("selected").should be_true
+      item2.has_css_class("selected").should be_false
+      item3.has_css_class("selected").should be_false
     end
   end
 
@@ -397,9 +397,9 @@ describe Desktop::Widget do
       desktop.add_item(item3)
       # LeafNode2 {Item3,Item2}, only Item3 must be painted on the right pane.
       desktop.print_list.should eq("LeafNode2 {Item3,Item2,}➜LeafNode1 {Item1,}➜Nil")
-      item1.visible?.should eq(true)
-      item2.visible?.should eq(false)
-      item3.visible?.should eq(true)
+      item1.visible?.should be_true
+      item2.visible?.should be_false
+      item3.visible?.should be_true
     end
   end
 
@@ -447,26 +447,26 @@ describe Desktop::Widget do
       desktop.focus(:right)
       desktop.move(:bottom)
       desktop.to_yaml.strip.should eq(<<-EOS)
-      ---
-      Horizontal:
-      - LeafNode2:
-        - Item3  [0,0 960x1080]
-      - Vertical:
-        - LeafNode1:
-          - Item1  [960,0 960x540]
-        - LeafNode3:
-          - =Item2  [960,540 960x540]
-      EOS
+        ---
+        Horizontal:
+        - LeafNode2:
+          - Item3  [0,0 960x1080]
+        - Vertical:
+          - LeafNode1:
+            - Item1  [960,0 960x540]
+          - LeafNode3:
+            - =Item2  [960,540 960x540]
+        EOS
       desktop.move(:top)
       desktop.to_yaml.strip.should eq(<<-EOS)
-      ---
-      Horizontal:
-      - LeafNode2:
-        - Item3  [0,0 960x1080]
-      - LeafNode1:
-        - =Item2  [960,0 960x1080]
-        - Item1
-      EOS
+        ---
+        Horizontal:
+        - LeafNode2:
+          - Item3  [0,0 960x1080]
+        - LeafNode1:
+          - =Item2  [960,0 960x1080]
+          - Item1
+        EOS
     end
 
     it "removes empty non-leaf nodes creating a new root" do
@@ -477,28 +477,28 @@ describe Desktop::Widget do
       desktop.move(:bottom)
       desktop.focus(:right)
       desktop.to_yaml.strip.should eq(<<-EOS)
-      ---
-      Horizontal:
-      - Vertical:
-        - LeafNode1:
-          - Item1  [0,0 960x540]
-        - LeafNode3:
-          - Item2  [0,540 960x540]
-      - LeafNode2:
-        - =Item3  [960,0 960x1080]
-      EOS
+        ---
+        Horizontal:
+        - Vertical:
+          - LeafNode1:
+            - Item1  [0,0 960x540]
+          - LeafNode3:
+            - Item2  [0,540 960x540]
+        - LeafNode2:
+          - =Item3  [960,0 960x1080]
+        EOS
       desktop.print_list.should eq("LeafNode2 {Item3,}➜LeafNode3 {Item2,}➜LeafNode1 {Item1,}➜Nil")
 
       desktop.move(:left)
       desktop.to_yaml.strip.should eq(<<-EOS)
-      ---
-      Vertical:
-      - LeafNode1:
-        - Item1  [0,0 1920x540]
-      - LeafNode3:
-        - =Item3  [0,540 1920x540]
-        - Item2
-      EOS
+        ---
+        Vertical:
+        - LeafNode1:
+          - Item1  [0,0 1920x540]
+        - LeafNode3:
+          - =Item3  [0,540 1920x540]
+          - Item2
+        EOS
     end
 
     it "removes empty non-leaf nodes & merge nodes with same orientation" do

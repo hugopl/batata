@@ -12,8 +12,8 @@ describe Theme do
 
   it "can identify dark schemes" do
     scheme = Theme.from_file("#{__DIR__}/../data/themes/adwaita-dark.json")
-    scheme.dark?.should eq(true)
+    scheme.dark?.should be_true
     scheme = Theme.from_file("#{__DIR__}/../data/themes/adwaita-light.json")
-    scheme.dark?.should eq(false)
+    scheme.dark?.should be_false
   end
 end

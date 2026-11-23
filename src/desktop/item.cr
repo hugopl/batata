@@ -51,7 +51,7 @@ module Desktop
       previous_def
     end
 
-    {% for css_class in %w(selected maximized) %}
+    {% for css_class in %w[selected maximized] %}
       private def add_{{ css_class.id }}_css
         add_css_class({{ css_class }})
       end

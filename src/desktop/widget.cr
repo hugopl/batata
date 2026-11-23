@@ -147,7 +147,6 @@ module Desktop
       node.selected = true
       normalize_tree(node)
       current_node_changed_signal.emit
-      node
     end
 
     def update_current_node(widget : Gtk::Widget)
@@ -184,15 +183,15 @@ module Desktop
 
     private def setup_actions
       group = Gio::SimpleActionGroup.new
-      {% for direction in %w(top bottom right left) %}
-        {% for action in %w(move focus) %}
+      {% for direction in %w[top bottom right left] %}
+        {% for action in %w[move focus] %}
           action = Gio::SimpleAction.new({{ "#{action.id}_#{direction.id}" }}, nil)
           action.activate_signal.connect { {{ "#{action.id}(#{direction.id.symbolize})".id }} }
           group.add_action(action)
         {% end %}
       {% end %}
 
-      {% for action in %w(close_view) %}
+      {% for action in %w[close_view] %}
         action = Gio::SimpleAction.new({{ action }}, nil)
         action.activate_signal.connect(->on_{{ action.id }}(GLib::Variant))
         group.add_action(action)

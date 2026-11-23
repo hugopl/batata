@@ -70,7 +70,7 @@ module Desktop
 
     private def self._vfunc_measure(this : Pointer(Void), lib_widget : Pointer(Void), lib_orientation : UInt32,
                                     lib_for_size : Int32, lib_minimum : Pointer(Int32), lib_natural : Pointer(Int32),
-                                    lib_minimum_baseline : Pointer(Int32), lib_natural_baseline : Pointer(Int32)) : Void
+                                    lib_minimum_baseline : Pointer(Int32), lib_natural_baseline : Pointer(Int32)) : Nil
       layout = Layout.new(this, :none)
       desktop = Desktop::Widget.new(lib_widget, :none)
 

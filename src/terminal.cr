@@ -312,7 +312,7 @@ class Terminal < Desktop::Item
     file = Gio::File.new_for_uri(uri)
     Gtk::FileLauncher.new(file).launch(Gtk::Window.cast(root.not_nil!), nil) do |launcher, result|
       launcher.as(Gtk::FileLauncher).launch_finish(result)
-    rescue e
+    rescue
       nil
     end
     true

@@ -29,7 +29,7 @@ module Desktop
       max_pos : UInt32 = n_items - 1
       pos : UInt32 = @selection_model.selected
 
-      if !self.visible
+      if !visible
         create_items
         self.visible = true
         pos = n_items > 1 ? 1_u32 : 0_u32

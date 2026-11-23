@@ -1,4 +1,4 @@
-@[Gtk::UiTemplate(file: "#{__DIR__}/preferences_dialog.ui", children: %w(custom-font theme scrollback-lines login-shell exit-action bright-colors select-custom-font show-help-terminal dropdown-monitor dropdown-shortcut))]
+@[Gtk::UiTemplate(file: "#{__DIR__}/preferences_dialog.ui", children: %w[custom-font theme scrollback-lines login-shell exit-action bright-colors select-custom-font show-help-terminal dropdown-monitor dropdown-shortcut])]
 class PreferencesDialog < Adw::PreferencesDialog
   include Gtk::WidgetTemplate
 
