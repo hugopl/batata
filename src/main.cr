@@ -54,7 +54,8 @@ def main : Int32
 
   # The drop down terminal runs as a different application, so the GNOME Shell extension can identify its window.
   application_id = ARGV.includes?("--dropdown") ? DROPDOWN_APPLICATION_ID : APPLICATION_ID
-  app = Adw::Application.new(application_id: application_id, flags: flags)
+  # Resources are always under the main application ID path, so style.css and icons also load in dropdown mode.
+  app = Adw::Application.new(application_id: application_id, flags: flags, resource_base_path: "/io/github/hugopl/Batata")
   app.add_main_option("version", 0, :none, :none, "Show version information and exit", nil)
   app.add_main_option("license", 0, :none, :none, "Show license information and exit", nil)
   app.add_main_option("log-level", 0, :none, :string, "Log level to be used", nil)
