@@ -32,14 +32,14 @@ module Desktop
       if !self.visible
         create_items
         self.visible = true
-        pos = 1
+        pos = n_items > 1 ? 1_u32 : 0_u32
       elsif reverse
         pos = pos.zero? ? max_pos : pos - 1
       else
         pos = pos == max_pos ? 0_u32 : pos + 1
       end
-      @selection_model.selected = pos.to_u32
-      @selection_model.selected_item.as(Desktop::Item)
+      @selection_model.selected = pos
+      @selection_model.selected_item.as?(Desktop::Item)
     end
 
     def model=(model : Gio::ListModel)

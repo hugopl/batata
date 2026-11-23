@@ -19,6 +19,14 @@ describe Desktop::Widget do
     desktop.print_list.should eq("LeafNode1 {Item1,Item2,Item3,}➜Nil")
   end
 
+  it "rotates with a single item" do
+    desktop = Desktop::Widget.new
+    items = create_n_views(desktop, 1)
+    desktop.switcher.rotate.should eq(items.first)
+    desktop.switcher.rotate.should eq(items.first)
+    desktop.switcher.stop.should eq(items.first)
+  end
+
   it "rotates nodes" do
     desktop = Desktop::Widget.new
     create_n_views(desktop, 4)
