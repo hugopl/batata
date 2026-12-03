@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Batata
+GenericName=Terminal
+Comment=An opinionated tiled terminal emulator
+Exec=batata
+Icon=io.github.hugopl.Batata
+Terminal=false
+StartupNotify=true
+Categories=GNOME;GTK;System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;cmd;tiling;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=batata

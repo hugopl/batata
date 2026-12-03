@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    # libadwaita >= 1.8 isn't available on Ubuntu 24.04.
+    container: fedora:43
+    steps:
+      - name: Install dependencies
+        run: >
+          dnf install -y git make gcc clang libasan libubsan glib2-devel gtk4-devel libadwaita-devel vte291-gtk4-devel
+          xorg-x11-server-Xvfb xorg-x11-xauth which
+      - uses: actions/checkout@v4
+      - name: Core tests (no display needed)
+        run: make test
+      - name: Core tests with sanitizers
+        run: make BUILD=debug test
+      - name: Core builds with clang
+        run: make CC=clang BUILD=clang test
+      - name: Release build
+        run: make
+      - name: GNOME frontend smoke test
+        run: make BUILD=debug test-gnome

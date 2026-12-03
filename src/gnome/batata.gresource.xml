@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/hugopl/Batata">
+    <!-- Loaded automatically by AdwApplication/GtkApplication from the resource base path. -->
+    <file>style.css</file>
+    <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/batata-stack-symbolic.svg</file>
+    <!-- Widget templates -->
+    <file preprocess="xml-stripblanks">bt-window.ui</file>
+    <file preprocess="xml-stripblanks">bt-preferences-dialog.ui</file>
+    <!-- Shown by batata --license -->
+    <file>LICENSE</file>
+  </gresource>
+</gresources>

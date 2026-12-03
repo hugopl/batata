@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.8"/>
+  <!-- Loaded automatically by AdwApplication, shown by the app.shortcuts action (Ctrl+?). -->
+  <object class="AdwShortcutsDialog" id="shortcuts_dialog">
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Terminal Stacks</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">New Terminal in Current Stack</property>
+            <property name="action-name">win.new-terminal</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Focus Stack at Direction</property>
+            <property name="accelerator">&lt;Alt&gt;Left &lt;Alt&gt;Down &lt;Alt&gt;Right &lt;Alt&gt;Up</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Move Terminal to Stack at Direction</property>
+            <property name="accelerator">&lt;Alt&gt;&lt;Shift&gt;Left &lt;Alt&gt;&lt;Shift&gt;Down &lt;Alt&gt;&lt;Shift&gt;Right &lt;Alt&gt;&lt;Shift&gt;Up</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Maximize or Restore Terminal</property>
+            <property name="accelerator">&lt;Ctrl&gt;&lt;Shift&gt;X</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Cycle Between Terminals</property>
+            <property name="accelerator">&lt;Ctrl&gt;Tab &lt;Ctrl&gt;&lt;Shift&gt;Tab</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Tabs</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">New Terminal in New Tab</property>
+            <property name="action-name">win.new-tab</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Switch to Tab</property>
+            <property name="subtitle" translatable="yes">Alt+1 to Alt+9 for the first nine tabs</property>
+            <property name="accelerator">&lt;Alt&gt;1</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Editing</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Copy</property>
+            <property name="accelerator">&lt;Ctrl&gt;&lt;Shift&gt;C</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Paste</property>
+            <property name="accelerator">&lt;Ctrl&gt;&lt;Shift&gt;V</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Zoom</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Zoom In</property>
+            <property name="action-name">win.zoom-in</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Zoom Out</property>
+            <property name="action-name">win.zoom-out</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Reset Zoom</property>
+            <property name="action-name">win.zoom-reset</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">General</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Toggle Fullscreen</property>
+            <property name="action-name">win.fullscreen</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Preferences</property>
+            <property name="action-name">win.preferences</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Keyboard Shortcuts</property>
+            <property name="action-name">app.shortcuts</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Close Window</property>
+            <property name="action-name">window.close</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

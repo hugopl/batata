@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.hugopl.Batata</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Batata</name>
+  <summary>An opinionated tiled terminal emulator</summary>
+  <description>
+    <p>
+      Batata is a tiled terminal emulator for people that need several terminals open at the same time and want to
+      easily navigate between them using the keyboard.
+    </p>
+    <ul>
+      <li>Terminals are tiled in stacks, move them between stacks with Alt+Shift+Arrows.</li>
+      <li>Focus the stack at any direction with Alt+Arrows.</li>
+      <li>Cycle between terminals in most recently used order with Ctrl+Tab.</li>
+      <li>Drop down (Quake style) terminal on GNOME Shell.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.hugopl.Batata.desktop</launchable>
+  <developer id="io.github.hugopl">
+    <name>Hugo Parente Lima</name>
+  </developer>
+  <url type="homepage">https://github.com/hugopl/batata</url>
+  <url type="bugtracker">https://github.com/hugopl/batata/issues</url>
+  <url type="vcs-browser">https://github.com/hugopl/batata</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>batata</binary>
+  </provides>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+  </categories>
+  <releases>
+    <release version="0.2.3" date="2025-09-05"/>
+  </releases>
+</component>

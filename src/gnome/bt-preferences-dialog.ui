@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.8"/>
+  <template class="BtPreferencesDialog" parent="AdwPreferencesDialog">
+    <property name="search-enabled">True</property>
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Appearance</property>
+        <property name="icon-name">preferences-desktop-appearance-symbolic</property>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Font</property>
+            <child>
+              <object class="AdwExpanderRow" id="custom_font_row">
+                <property name="title" translatable="yes">Custom Font</property>
+                <property name="subtitle" translatable="yes">Use a font other than the system monospace font</property>
+                <property name="show-enable-switch">True</property>
+                <child>
+                  <object class="AdwActionRow" id="font_row">
+                    <property name="title" translatable="yes">Font</property>
+                    <property name="activatable">True</property>
+                    <signal name="activated" handler="on_font_row_activated" swapped="yes"/>
+                    <child type="suffix">
+                      <object class="GtkImage">
+                        <property name="icon-name">go-next-symbolic</property>
+                        <property name="accessible-role">presentation</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Colors</property>
+            <child>
+              <object class="AdwComboRow" id="theme_row">
+                <property name="title" translatable="yes">Color _Theme</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow" id="bright_colors_row">
+                <property name="title" translatable="yes">Use _Bright Colors for Bold Text</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Behavior</property>
+        <property name="icon-name">preferences-system-symbolic</property>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Scrolling</property>
+            <child>
+              <object class="AdwSpinRow" id="scrollback_row">
+                <property name="title" translatable="yes">_Scrollback Lines</property>
+                <property name="use-underline">True</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment">
+                    <property name="lower">0</property>
+                    <property name="upper">1000000</property>
+                    <property name="page-increment">1000</property>
+                    <property name="step-increment">100</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Command</property>
+            <child>
+              <object class="AdwSwitchRow" id="login_shell_row">
+                <property name="title" translatable="yes">Run as _Login Shell</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="exit_action_row">
+                <property name="title" translatable="yes">When Command _Exits</property>
+                <property name="use-underline">True</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Close the Terminal</item>
+                      <item translatable="yes">Restart the Shell</item>
+                      <item translatable="yes">Keep the Terminal Open</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Startup</property>
+            <child>
+              <object class="AdwSwitchRow" id="help_terminal_row">
+                <property name="title" translatable="yes">Show _Help Terminal</property>
+                <property name="subtitle" translatable="yes">Open a terminal listing the main shortcuts at start</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Drop Down Terminal</property>
+            <property name="description" translatable="yes">Requires the Batata GNOME Shell extension</property>
+            <child>
+              <object class="AdwComboRow" id="dropdown_monitor_row">
+                <property name="title" translatable="yes">_Monitor</property>
+                <property name="use-underline">True</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwEntryRow" id="dropdown_shortcut_row">
+                <property name="title" translatable="yes">S_hortcut</property>
+                <property name="use-underline">True</property>
+                <property name="show-apply-button">True</property>
+                <signal name="apply" handler="on_dropdown_shortcut_apply" swapped="yes"/>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

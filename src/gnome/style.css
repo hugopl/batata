@@ -1,0 +1,187 @@
+/* Batata style sheet, loaded automatically by AdwApplication. */
+
+desktop item:not(.selected) vte-terminal {
+  border-left: 1px solid var(--window-bg-color);
+  border-right: 1px solid var(--window-bg-color);
+  border-bottom: 1px solid var(--window-bg-color);
+  padding: 0px;
+}
+
+desktop.switching item:not(.selected) {
+  filter: opacity(0.5);
+}
+
+desktop item.maximized vte-terminal {
+  border: none;
+  padding: 0px 1px 1px 1px;
+}
+
+desktop item .header {
+  padding: 0px 6px;
+}
+
+desktop widget_switcher listview {
+  border-radius: 6px;
+  background-color: var(--popover-bg-color);
+  border: 1px solid var(--popover-bg-color);
+  padding: 0px;
+}
+
+desktop widget_switcher row {
+  padding: 0;
+  color: alpha(var(--accent-fg-color), 0.5);
+}
+
+desktop widget_switcher row label {
+  padding: 6px;
+}
+
+desktop widget_switcher row:selected label {
+  color: var(--accent-fg-color);
+}
+
+/* Stack colors, the number of colors must match BT_TILING_N_COLORS. */
+
+desktop item.selected.color0 vte-terminal {
+  border-left: 1px solid var(--accent-blue);
+  border-right: 1px solid var(--accent-blue);
+  border-bottom: 1px solid var(--accent-blue);
+  padding: 0px;
+}
+
+desktop item.selected.color0 .header {
+  background-color: var(--accent-blue);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color0 {
+  background-color: var(--accent-blue);
+}
+
+desktop item.selected.color1 vte-terminal {
+  border-left: 1px solid var(--accent-green);
+  border-right: 1px solid var(--accent-green);
+  border-bottom: 1px solid var(--accent-green);
+  padding: 0px;
+}
+
+desktop item.selected.color1 .header {
+  background-color: var(--accent-green);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color1 {
+  background-color: var(--accent-green);
+}
+
+desktop item.selected.color2 vte-terminal {
+  border-left: 1px solid var(--accent-orange);
+  border-right: 1px solid var(--accent-orange);
+  border-bottom: 1px solid var(--accent-orange);
+  padding: 0px;
+}
+
+desktop item.selected.color2 .header {
+  background-color: var(--accent-orange);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color2 {
+  background-color: var(--accent-orange);
+}
+
+desktop item.selected.color3 vte-terminal {
+  border-left: 1px solid var(--accent-pink);
+  border-right: 1px solid var(--accent-pink);
+  border-bottom: 1px solid var(--accent-pink);
+  padding: 0px;
+}
+
+desktop item.selected.color3 .header {
+  background-color: var(--accent-pink);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color3 {
+  background-color: var(--accent-pink);
+}
+
+desktop item.selected.color4 vte-terminal {
+  border-left: 1px solid var(--accent-purple);
+  border-right: 1px solid var(--accent-purple);
+  border-bottom: 1px solid var(--accent-purple);
+  padding: 0px;
+}
+
+desktop item.selected.color4 .header {
+  background-color: var(--accent-purple);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color4 {
+  background-color: var(--accent-purple);
+}
+
+desktop item.selected.color5 vte-terminal {
+  border-left: 1px solid var(--accent-red);
+  border-right: 1px solid var(--accent-red);
+  border-bottom: 1px solid var(--accent-red);
+  padding: 0px;
+}
+
+desktop item.selected.color5 .header {
+  background-color: var(--accent-red);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color5 {
+  background-color: var(--accent-red);
+}
+
+desktop item.selected.color6 vte-terminal {
+  border-left: 1px solid var(--accent-slate);
+  border-right: 1px solid var(--accent-slate);
+  border-bottom: 1px solid var(--accent-slate);
+  padding: 0px;
+}
+
+desktop item.selected.color6 .header {
+  background-color: var(--accent-slate);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color6 {
+  background-color: var(--accent-slate);
+}
+
+desktop item.selected.color7 vte-terminal {
+  border-left: 1px solid var(--accent-teal);
+  border-right: 1px solid var(--accent-teal);
+  border-bottom: 1px solid var(--accent-teal);
+  padding: 0px;
+}
+
+desktop item.selected.color7 .header {
+  background-color: var(--accent-teal);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color7 {
+  background-color: var(--accent-teal);
+}
+
+desktop item.selected.color8 vte-terminal {
+  border-left: 1px solid var(--accent-yellow);
+  border-right: 1px solid var(--accent-yellow);
+  border-bottom: 1px solid var(--accent-yellow);
+  padding: 0px;
+}
+
+desktop item.selected.color8 .header {
+  background-color: var(--accent-yellow);
+  color: var(--accent-fg-color);
+}
+
+desktop widget_switcher row .color8 {
+  background-color: var(--accent-yellow);
+}

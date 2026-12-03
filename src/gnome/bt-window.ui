@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.8"/>
+  <template class="BtWindow" parent="AdwApplicationWindow">
+    <property name="title">Batata</property>
+    <property name="default-width">1280</property>
+    <property name="default-height">720</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwTabBar" id="tab_bar"/>
+        </child>
+        <property name="content">
+          <object class="BtTabView" id="tab_view_widget"/>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>
